@@ -20,14 +20,23 @@ Same workflow as the 3D prototype:
 4. On first open the editor generates `*.csproj` / `*.sln` — commit them.
 5. Press **Play** (F5). The main scene must run.
 
-## Testing M0 (current)
+## Testing M1 (current)
 
-- Blue capsule player on a dark background, ground + two platforms.
-- A/D move (acceleration + friction), Space jump (with coyote time),
-  camera follows smoothly.
-- Console prints stubs when pressing attack (J/LMB), interact (E),
-  shard switch (T).
-- Report anything that deviates (errors from the Godot console verbatim).
+- Blue capsule player, dark level, ground + two platforms.
+- **HUD** top-left: `HP: 100/100`.
+- **Movement:** A/D (acceleration + friction), Space jump (coyote time),
+  smooth camera.
+- **Combat (J or LMB):** 3-hit combo - light, light, LAUNCHER. Each swing
+  logs `swing N hit X target(s)`. The launcher knocks headcrabs flying.
+  Combo: press attack again mid-swing (after the strike lands) to chain.
+- **Headcrabs:** three purple ones (at x ~500, -480, 760). 20 HP each
+  (two lights + launcher kills). They hop toward you and bite for 8:
+  log `player took 8 damage`, knockback, red flash, i-frames 0.8s.
+- **Death:** at 0 HP the player greys out and respawns at the level start
+  with full HP after ~1.2s.
+- E / T still print stubs (M2).
+
+Console errors (from Godot's Output) verbatim if anything breaks.
 
 ## Notes for the agent (Godot 4 + C#)
 

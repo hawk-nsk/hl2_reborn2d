@@ -1,12 +1,16 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/Player.cs" id="1_player"]
+[ext_resource type="Script" path="res://scripts/Health.cs" id="2_health"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1"]
 radius = 14.0
 height = 50.0
 
-[node name="Player" type="CharacterBody2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox"]
+size = Vector2(56, 44)
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
 script = ExtResource("1_player")
 
 [node name="Body" type="ColorRect" parent="."]
@@ -18,6 +22,16 @@ color = Color(0.28, 0.55, 0.85, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CapsuleShape2D_1")
+
+[node name="Hitbox" type="Area2D" parent="."]
+position = Vector2(40, 0)
+
+[node name="HitboxShape" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("RectangleShape2D_hitbox")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_health")
+MaxHealth = 100.0
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position_smoothing_enabled = true
