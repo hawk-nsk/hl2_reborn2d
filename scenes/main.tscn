@@ -1,13 +1,17 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/headcrab.tscn" id="2_headcrab"]
+[ext_resource type="Script" path="res://scripts/ShardManager.cs" id="3_shardmanager"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(2400, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_plat"]
 size = Vector2(240, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(40, 200)
 
 [node name="Main" type="Node2D"]
 
@@ -16,44 +20,120 @@ offset_right = 4000.0
 offset_bottom = 1200.0
 color = Color(0.09, 0.1, 0.13, 1)
 
-[node name="Floor" type="StaticBody2D" parent="."]
+[node name="ShardManager" type="Node" parent="."]
+script = ExtResource("3_shardmanager")
+ShardAPath = NodePath("ShardA")
+ShardBPath = NodePath("ShardB")
+BackgroundPath = NodePath("Background")
+FlashRectPath = NodePath("HUD/FlashRect")
+
+[node name="ShardA" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="ShardA"]
 position = Vector2(0, 400)
 
-[node name="Shape" type="CollisionShape2D" parent="Floor"]
+[node name="Shape" type="CollisionShape2D" parent="ShardA/Floor"]
 shape = SubResource("RectangleShape2D_floor")
 
-[node name="Visual" type="ColorRect" parent="Floor"]
+[node name="Visual" type="ColorRect" parent="ShardA/Floor"]
 offset_left = -1200.0
 offset_top = -40.0
 offset_right = 1200.0
 offset_bottom = 40.0
 color = Color(0.35, 0.3, 0.25, 1)
 
-[node name="Platform" type="StaticBody2D" parent="."]
+[node name="Platform" type="StaticBody2D" parent="ShardA"]
 position = Vector2(320, 240)
 
-[node name="Shape" type="CollisionShape2D" parent="Platform"]
+[node name="Shape" type="CollisionShape2D" parent="ShardA/Platform"]
 shape = SubResource("RectangleShape2D_plat")
 
-[node name="Visual" type="ColorRect" parent="Platform"]
+[node name="Visual" type="ColorRect" parent="ShardA/Platform"]
 offset_left = -120.0
 offset_top = -12.0
 offset_right = 120.0
 offset_bottom = 12.0
 color = Color(0.45, 0.38, 0.3, 1)
 
-[node name="Platform2" type="StaticBody2D" parent="."]
+[node name="Platform2" type="StaticBody2D" parent="ShardA"]
 position = Vector2(-320, 160)
 
-[node name="Shape" type="CollisionShape2D" parent="Platform2"]
+[node name="Shape" type="CollisionShape2D" parent="ShardA/Platform2"]
 shape = SubResource("RectangleShape2D_plat")
 
-[node name="Visual" type="ColorRect" parent="Platform2"]
+[node name="Visual" type="ColorRect" parent="ShardA/Platform2"]
 offset_left = -120.0
 offset_top = -12.0
 offset_right = 120.0
 offset_bottom = 12.0
 color = Color(0.45, 0.38, 0.3, 1)
+
+[node name="ShardB" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="ShardB"]
+position = Vector2(0, 400)
+
+[node name="Shape" type="CollisionShape2D" parent="ShardB/Floor"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Visual" type="ColorRect" parent="ShardB/Floor"]
+offset_left = -1200.0
+offset_top = -40.0
+offset_right = 1200.0
+offset_bottom = 40.0
+color = Color(0.24, 0.32, 0.34, 1)
+
+[node name="BPlatform" type="StaticBody2D" parent="ShardB"]
+position = Vector2(320, 120)
+
+[node name="Shape" type="CollisionShape2D" parent="ShardB/BPlatform"]
+shape = SubResource("RectangleShape2D_plat")
+
+[node name="Visual" type="ColorRect" parent="ShardB/BPlatform"]
+offset_left = -120.0
+offset_top = -12.0
+offset_right = 120.0
+offset_bottom = 12.0
+color = Color(0.25, 0.6, 0.65, 1)
+
+[node name="BPlatform2" type="StaticBody2D" parent="ShardB"]
+position = Vector2(-320, 60)
+
+[node name="Shape" type="CollisionShape2D" parent="ShardB/BPlatform2"]
+shape = SubResource("RectangleShape2D_plat")
+
+[node name="Visual" type="ColorRect" parent="ShardB/BPlatform2"]
+offset_left = -120.0
+offset_top = -12.0
+offset_right = 120.0
+offset_bottom = 12.0
+color = Color(0.25, 0.6, 0.65, 1)
+
+[node name="BWall" type="StaticBody2D" parent="ShardB"]
+position = Vector2(640, 300)
+
+[node name="Shape" type="CollisionShape2D" parent="ShardB/BWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Visual" type="ColorRect" parent="ShardB/BWall"]
+offset_left = -20.0
+offset_top = -100.0
+offset_right = 20.0
+offset_bottom = 100.0
+color = Color(0.5, 0.55, 0.6, 1)
+
+[node name="BPillar" type="StaticBody2D" parent="ShardB"]
+position = Vector2(-640, 300)
+
+[node name="Shape" type="CollisionShape2D" parent="ShardB/BPillar"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Visual" type="ColorRect" parent="ShardB/BPillar"]
+offset_left = -20.0
+offset_top = -100.0
+offset_right = 20.0
+offset_bottom = 100.0
+color = Color(0.5, 0.55, 0.6, 1)
 
 [node name="Headcrab1" parent="." instance=ExtResource("2_headcrab")]
 position = Vector2(500, 340)
@@ -62,7 +142,7 @@ position = Vector2(500, 340)
 position = Vector2(-480, 100)
 
 [node name="Headcrab3" parent="." instance=ExtResource("2_headcrab")]
-position = Vector2(760, 340)
+position = Vector2(860, 340)
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
@@ -70,6 +150,12 @@ position = Vector2(760, 340)
 offset_left = 16.0
 offset_top = 16.0
 text = "HP: 100"
+
+[node name="FlashRect" type="ColorRect" parent="HUD"]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.35, 0.9, 1, 0)
 
 [node name="Player" parent="." instance=ExtResource("1_player")]
 position = Vector2(0, 300)

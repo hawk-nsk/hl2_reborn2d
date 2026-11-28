@@ -260,14 +260,11 @@ public partial class Player : CharacterBody2D
 			_hudLabel.Text = $"HP: {_health.Current:0}/{_health.MaxHealth:0}";
 	}
 
-	// ---------------- Stubs for M2/M3 ----------------
+	// ---------------- Stubs for M3 ----------------
 
 	private void HandleStubs()
 	{
 		if ( Input.IsActionJustPressed( "interact" ) )
-			GD.Print( "NewReborn2D: interact (M2 stub)" );
-
-		if ( Input.IsActionJustPressed( "shard_switch" ) )
-			GD.Print( "NewReborn2D: shard switch (M2 stub)" );
+			GD.Print( "NewReborn2D: interact (M3 stub)" );
 	}
 }

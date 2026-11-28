@@ -20,23 +20,21 @@ Same workflow as the 3D prototype:
 4. On first open the editor generates `*.csproj` / `*.sln` — commit them.
 5. Press **Play** (F5). The main scene must run.
 
-## Testing M1 (current)
+## Testing M2 (current)
 
-- Blue capsule player, dark level, ground + two platforms.
-- **HUD** top-left: `HP: 100/100`.
-- **Movement:** A/D (acceleration + friction), Space jump (coyote time),
-  smooth camera.
-- **Combat (J or LMB):** 3-hit combo - light, light, LAUNCHER. Each swing
-  logs `swing N hit X target(s)`. The launcher knocks headcrabs flying.
-  Combo: press attack again mid-swing (after the strike lands) to chain.
-- **Headcrabs:** three purple ones (at x ~500, -480, 760). 20 HP each
-  (two lights + launcher kills). They hop toward you and bite for 8:
-  log `player took 8 damage`, knockback, red flash, i-frames 0.8s.
-- **Death:** at 0 HP the player greys out and respawns at the level start
-  with full HP after ~1.2s.
-- E / T still print stubs (M2).
-
-Console errors (from Godot's Output) verbatim if anything breaks.
+- Blue capsule player, HUD top-left, three purple headcrabs.
+- **Reality shards (T key):** the level geometry now exists in TWO
+  variants:
+  - **Shard A** (default): dark background, brown ruined platforms at
+    (320,240) and (-320,160), warm floor.
+  - **Shard B**: teal-green background, clean floor, **different route**:
+    higher teal platforms at (320,120) and (-320,60), a wall at (640,300)
+    and a pillar at (-640,300) that DON'T exist in A.
+  - Pressing `T` swaps them: cyan flash, camera shake, console
+    `reality shard switched to 'B'`. Colliders swap too - you can stand
+    on A platforms, switch, and fall onto B geometry.
+- M1 regression: 3-hit combo (J/LMB) with launcher, headcrab AI, HP HUD,
+  death/respawn all still work. E prints the M3 stub.
 
 ## Notes for the agent (Godot 4 + C#)
 
