@@ -1,0 +1,11 @@
+# Godot 4 + .NET
+.godot/
+*.tmp
+*.translation
+.vs/
+.idea/
+*.user
+*.suo
+.mono/
+data_*/
+build/
