@@ -12,8 +12,8 @@ Same workflow as the 3D prototype:
 
 ## Worker Setup (once)
 
-1. Install **Godot 4.x (.NET edition)** — the version with C# support
-   (blue icon, not the standard grey one): https://godotengine.org
+1. Install **Godot 4.x with .NET support** (the GREY icon in recent
+   builds - the standard/blue one has no C#): https://godotengine.org
    Also install the .NET SDK if not present.
 2. `git clone https://github.com/hawk-nsk/hl2_reborn2d.git`
 3. Open the project: Godot → Import → select `project.godot`.
