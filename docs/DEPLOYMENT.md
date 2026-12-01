@@ -14,11 +14,17 @@ Same workflow as the 3D prototype:
 
 1. Install **Godot 4.x with .NET support** (the GREY icon in recent
    builds - the standard/blue one has no C#): https://godotengine.org
-   Also install the .NET SDK if not present.
-2. `git clone https://github.com/hawk-nsk/hl2_reborn2d.git`
-3. Open the project: Godot → Import → select `project.godot`.
-4. On first open the editor generates `*.csproj` / `*.sln` — commit them.
-5. Press **Play** (F5). The main scene must run.
+2. Install the **.NET SDK 8.x** (x64) BEFORE the first project open:
+   https://dotnet.microsoft.com/download - the *SDK*, not just the
+   Runtime. Without it the C# build fails with
+   `FileNotFoundException: Microsoft.Build` from GodotTools.
+   Verify in a terminal: `dotnet --version` prints 8.x.
+3. `git clone https://github.com/hawk-nsk/hl2_reborn2d.git`
+4. Open the project: Godot (the .NET build, restarted AFTER installing
+   the SDK) → Import → select `project.godot`.
+5. On first open the editor generates `*.csproj` / `*.sln` — commit them.
+6. Press **Build** (top right), wait for "Build succeeded", then
+   **Play** (F5).
 
 ## Testing M2 (current)
 
