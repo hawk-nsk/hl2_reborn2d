@@ -22,10 +22,10 @@ color = Color(0.09, 0.1, 0.13, 1)
 
 [node name="ShardManager" type="Node" parent="."]
 script = ExtResource("3_shardmanager")
-ShardAPath = NodePath("ShardA")
-ShardBPath = NodePath("ShardB")
-BackgroundPath = NodePath("Background")
-FlashRectPath = NodePath("HUD/FlashRect")
+ShardAPath = NodePath("../ShardA")
+ShardBPath = NodePath("../ShardB")
+BackgroundPath = NodePath("../Background")
+FlashRectPath = NodePath("../HUD/FlashRect")
 
 [node name="ShardA" type="Node2D" parent="."]
 

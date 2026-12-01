@@ -29,8 +29,8 @@ Same workflow as the 3D prototype:
 ## Testing M2 (current)
 
 - Blue capsule player, HUD top-left, three purple headcrabs.
-- **Reality shards (T key):** the level geometry now exists in TWO
-  variants:
+- **Reality shards (T key):** no weapon needed - the switch is global.
+  The level geometry now exists in TWO variants:
   - **Shard A** (default): dark background, brown ruined platforms at
     (320,240) and (-320,160), warm floor.
   - **Shard B**: teal-green background, clean floor, **different route**:

@@ -31,10 +31,16 @@ public partial class ShardManager : Node
 
 	public override void _Ready()
 	{
-		_shardA = GetNode<Node2D>( ShardAPath );
-		_shardB = GetNode<Node2D>( ShardBPath );
-		_background = GetNode<ColorRect>( BackgroundPath );
-		_flash = GetNode<ColorRect>( FlashRectPath );
+		_shardA = GetNodeOrNull<Node2D>( ShardAPath );
+		_shardB = GetNodeOrNull<Node2D>( ShardBPath );
+		_background = GetNodeOrNull<ColorRect>( BackgroundPath );
+		_flash = GetNodeOrNull<ColorRect>( FlashRectPath );
+
+		if ( _shardA is null || _shardB is null || _background is null || _flash is null )
+		{
+			GD.PushError( "NewReborn2D: ShardManager is missing node references - check exported NodePaths!" );
+			return;
+		}
 
 		if ( GetTree().GetFirstNodeInGroup( "player" ) is Node2D player )
 			_camera = player.GetNodeOrNull<Camera2D>( "Camera2D" );
