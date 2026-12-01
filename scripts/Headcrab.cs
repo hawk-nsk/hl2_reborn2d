@@ -1,6 +1,4 @@
-using Godot;
-
-namespace NewReborn2D;
+﻿using Godot;
 
 /// <summary>
 /// 2D headcrab: hops toward the player, bites on contact. Beat-'em-up

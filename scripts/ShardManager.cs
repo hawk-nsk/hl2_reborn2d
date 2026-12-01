@@ -1,6 +1,4 @@
-using Godot;
-
-namespace NewReborn2D;
+﻿using Godot;
 
 /// <summary>
 /// Switches between reality shards A (ruined) and B (intact): toggles

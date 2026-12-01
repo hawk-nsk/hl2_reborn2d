@@ -1,7 +1,5 @@
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using Godot;
-
-namespace NewReborn2D;
 
 /// <summary>
 /// Gordon, 2D. Beat-'em-up combat: 3-hit combo (light, light, launcher),

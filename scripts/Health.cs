@@ -1,7 +1,5 @@
-using System;
+﻿using System;
 using Godot;
-
-namespace NewReborn2D;
 
 /// <summary>
 /// Generic health component. Attach as a child node to any body
