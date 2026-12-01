@@ -1,24 +1,24 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://pjs18giydk7e"]
 
-[ext_resource type="Script" path="res://scripts/Headcrab.cs" id="1_headcrab"]
-[ext_resource type="Script" path="res://scripts/Health.cs" id="2_health"]
+[ext_resource type="Script" uid="uid://c4wu1l34h1y3u" path="res://scripts/Headcrab.cs" id="1_headcrab"]
+[ext_resource type="Script" uid="uid://d1b06u4spwde4" path="res://scripts/Health.cs" id="2_health"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
 radius = 16.0
 
-[node name="Headcrab" type="CharacterBody2D" groups=["enemies"]]
+[node name="Headcrab" type="CharacterBody2D" unique_id=309177211 groups=["enemies"]]
 script = ExtResource("1_headcrab")
 
-[node name="Visual" type="ColorRect" parent="."]
+[node name="Visual" type="ColorRect" parent="." unique_id=215996608]
 offset_left = -16.0
 offset_top = -16.0
 offset_right = 16.0
 offset_bottom = 16.0
 color = Color(0.55, 0.25, 0.75, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1123662722]
 shape = SubResource("CircleShape2D_1")
 
-[node name="Health" type="Node" parent="."]
+[node name="Health" type="Node" parent="." unique_id=1210436182]
 script = ExtResource("2_health")
 MaxHealth = 20.0

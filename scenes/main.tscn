@@ -1,8 +1,8 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3 uid="uid://ccqdqcsbqw1yr"]
 
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="1_player"]
-[ext_resource type="PackedScene" path="res://scenes/headcrab.tscn" id="2_headcrab"]
-[ext_resource type="Script" path="res://scripts/ShardManager.cs" id="3_shardmanager"]
+[ext_resource type="PackedScene" uid="uid://pjs18giydk7e" path="res://scenes/headcrab.tscn" id="2_headcrab"]
+[ext_resource type="Script" uid="uid://de65d2ovc0jns" path="res://scripts/ShardManager.cs" id="3_shardmanager"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(2400, 80)
@@ -13,149 +13,149 @@ size = Vector2(240, 24)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
 size = Vector2(40, 200)
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=518189606]
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=1959574101]
 offset_right = 4000.0
 offset_bottom = 1200.0
 color = Color(0.09, 0.1, 0.13, 1)
 
-[node name="ShardManager" type="Node" parent="."]
+[node name="ShardManager" type="Node" parent="." unique_id=713862243]
 script = ExtResource("3_shardmanager")
 ShardAPath = NodePath("../ShardA")
 ShardBPath = NodePath("../ShardB")
 BackgroundPath = NodePath("../Background")
 FlashRectPath = NodePath("../HUD/FlashRect")
 
-[node name="ShardA" type="Node2D" parent="."]
+[node name="ShardA" type="Node2D" parent="." unique_id=593157957]
 
-[node name="Floor" type="StaticBody2D" parent="ShardA"]
+[node name="Floor" type="StaticBody2D" parent="ShardA" unique_id=658388813]
 position = Vector2(0, 400)
 
-[node name="Shape" type="CollisionShape2D" parent="ShardA/Floor"]
+[node name="Shape" type="CollisionShape2D" parent="ShardA/Floor" unique_id=1326842771]
 shape = SubResource("RectangleShape2D_floor")
 
-[node name="Visual" type="ColorRect" parent="ShardA/Floor"]
+[node name="Visual" type="ColorRect" parent="ShardA/Floor" unique_id=678722869]
 offset_left = -1200.0
 offset_top = -40.0
 offset_right = 1200.0
 offset_bottom = 40.0
 color = Color(0.35, 0.3, 0.25, 1)
 
-[node name="Platform" type="StaticBody2D" parent="ShardA"]
+[node name="Platform" type="StaticBody2D" parent="ShardA" unique_id=1177378315]
 position = Vector2(320, 240)
 
-[node name="Shape" type="CollisionShape2D" parent="ShardA/Platform"]
+[node name="Shape" type="CollisionShape2D" parent="ShardA/Platform" unique_id=1415734036]
 shape = SubResource("RectangleShape2D_plat")
 
-[node name="Visual" type="ColorRect" parent="ShardA/Platform"]
+[node name="Visual" type="ColorRect" parent="ShardA/Platform" unique_id=174698816]
 offset_left = -120.0
 offset_top = -12.0
 offset_right = 120.0
 offset_bottom = 12.0
 color = Color(0.45, 0.38, 0.3, 1)
 
-[node name="Platform2" type="StaticBody2D" parent="ShardA"]
+[node name="Platform2" type="StaticBody2D" parent="ShardA" unique_id=1847445732]
 position = Vector2(-320, 160)
 
-[node name="Shape" type="CollisionShape2D" parent="ShardA/Platform2"]
+[node name="Shape" type="CollisionShape2D" parent="ShardA/Platform2" unique_id=1412044628]
 shape = SubResource("RectangleShape2D_plat")
 
-[node name="Visual" type="ColorRect" parent="ShardA/Platform2"]
+[node name="Visual" type="ColorRect" parent="ShardA/Platform2" unique_id=550628817]
 offset_left = -120.0
 offset_top = -12.0
 offset_right = 120.0
 offset_bottom = 12.0
 color = Color(0.45, 0.38, 0.3, 1)
 
-[node name="ShardB" type="Node2D" parent="."]
+[node name="ShardB" type="Node2D" parent="." unique_id=1725323774]
 
-[node name="Floor" type="StaticBody2D" parent="ShardB"]
+[node name="Floor" type="StaticBody2D" parent="ShardB" unique_id=472739402]
 position = Vector2(0, 400)
 
-[node name="Shape" type="CollisionShape2D" parent="ShardB/Floor"]
+[node name="Shape" type="CollisionShape2D" parent="ShardB/Floor" unique_id=171312686]
 shape = SubResource("RectangleShape2D_floor")
 
-[node name="Visual" type="ColorRect" parent="ShardB/Floor"]
+[node name="Visual" type="ColorRect" parent="ShardB/Floor" unique_id=1574078037]
 offset_left = -1200.0
 offset_top = -40.0
 offset_right = 1200.0
 offset_bottom = 40.0
 color = Color(0.24, 0.32, 0.34, 1)
 
-[node name="BPlatform" type="StaticBody2D" parent="ShardB"]
+[node name="BPlatform" type="StaticBody2D" parent="ShardB" unique_id=931417134]
 position = Vector2(320, 120)
 
-[node name="Shape" type="CollisionShape2D" parent="ShardB/BPlatform"]
+[node name="Shape" type="CollisionShape2D" parent="ShardB/BPlatform" unique_id=47503061]
 shape = SubResource("RectangleShape2D_plat")
 
-[node name="Visual" type="ColorRect" parent="ShardB/BPlatform"]
+[node name="Visual" type="ColorRect" parent="ShardB/BPlatform" unique_id=1675938606]
 offset_left = -120.0
 offset_top = -12.0
 offset_right = 120.0
 offset_bottom = 12.0
 color = Color(0.25, 0.6, 0.65, 1)
 
-[node name="BPlatform2" type="StaticBody2D" parent="ShardB"]
+[node name="BPlatform2" type="StaticBody2D" parent="ShardB" unique_id=238159134]
 position = Vector2(-320, 60)
 
-[node name="Shape" type="CollisionShape2D" parent="ShardB/BPlatform2"]
+[node name="Shape" type="CollisionShape2D" parent="ShardB/BPlatform2" unique_id=2054982281]
 shape = SubResource("RectangleShape2D_plat")
 
-[node name="Visual" type="ColorRect" parent="ShardB/BPlatform2"]
+[node name="Visual" type="ColorRect" parent="ShardB/BPlatform2" unique_id=1634145182]
 offset_left = -120.0
 offset_top = -12.0
 offset_right = 120.0
 offset_bottom = 12.0
 color = Color(0.25, 0.6, 0.65, 1)
 
-[node name="BWall" type="StaticBody2D" parent="ShardB"]
+[node name="BWall" type="StaticBody2D" parent="ShardB" unique_id=1647502501]
 position = Vector2(640, 300)
 
-[node name="Shape" type="CollisionShape2D" parent="ShardB/BWall"]
+[node name="Shape" type="CollisionShape2D" parent="ShardB/BWall" unique_id=2030350816]
 shape = SubResource("RectangleShape2D_wall")
 
-[node name="Visual" type="ColorRect" parent="ShardB/BWall"]
+[node name="Visual" type="ColorRect" parent="ShardB/BWall" unique_id=368242109]
 offset_left = -20.0
 offset_top = -100.0
 offset_right = 20.0
 offset_bottom = 100.0
 color = Color(0.5, 0.55, 0.6, 1)
 
-[node name="BPillar" type="StaticBody2D" parent="ShardB"]
+[node name="BPillar" type="StaticBody2D" parent="ShardB" unique_id=1846273846]
 position = Vector2(-640, 300)
 
-[node name="Shape" type="CollisionShape2D" parent="ShardB/BPillar"]
+[node name="Shape" type="CollisionShape2D" parent="ShardB/BPillar" unique_id=42605806]
 shape = SubResource("RectangleShape2D_wall")
 
-[node name="Visual" type="ColorRect" parent="ShardB/BPillar"]
+[node name="Visual" type="ColorRect" parent="ShardB/BPillar" unique_id=2036482377]
 offset_left = -20.0
 offset_top = -100.0
 offset_right = 20.0
 offset_bottom = 100.0
 color = Color(0.5, 0.55, 0.6, 1)
 
-[node name="Headcrab1" parent="." instance=ExtResource("2_headcrab")]
+[node name="Headcrab1" parent="." unique_id=258430364 instance=ExtResource("2_headcrab")]
 position = Vector2(500, 340)
 
-[node name="Headcrab2" parent="." instance=ExtResource("2_headcrab")]
+[node name="Headcrab2" parent="." unique_id=1484141551 instance=ExtResource("2_headcrab")]
 position = Vector2(-480, 100)
 
-[node name="Headcrab3" parent="." instance=ExtResource("2_headcrab")]
+[node name="Headcrab3" parent="." unique_id=1747450853 instance=ExtResource("2_headcrab")]
 position = Vector2(860, 340)
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1156015354]
 
-[node name="HpLabel" type="Label" parent="HUD" groups=["hud_label"]]
+[node name="HpLabel" type="Label" parent="HUD" unique_id=1819124026 groups=["hud_label"]]
 offset_left = 16.0
 offset_top = 16.0
 text = "HP: 100"
 
-[node name="FlashRect" type="ColorRect" parent="HUD"]
+[node name="FlashRect" type="ColorRect" parent="HUD" unique_id=796928449]
 offset_right = 1280.0
 offset_bottom = 720.0
 mouse_filter = 2
 color = Color(0.35, 0.9, 1, 0)
 
-[node name="Player" parent="." instance=ExtResource("1_player")]
+[node name="Player" parent="." unique_id=1212552111 instance=ExtResource("1_player")]
 position = Vector2(0, 300)
